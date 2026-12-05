@@ -44,7 +44,7 @@ game_deal_remaining_cards(&deck, players);
 
 printf("\nAll eight cards were dealt.\n");
 player_print_hand(&players[0]);
-game_play_first_trick(players, trump_suit);
+game_play_full_deal(players, trump_suit);
 
     return 0;
 }

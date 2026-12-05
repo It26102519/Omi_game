@@ -11,6 +11,6 @@ int game_trick_winner(const Card played_cards[PLAYER_COUNT],
                       Suit lead_suit,
                       Suit trump_suit);
 
-void game_play_first_trick(Player players[PLAYER_COUNT],
-                           Suit trump_suit);
+void game_play_full_deal(Player players[PLAYER_COUNT],
+                         Suit trump_suit);
 #endif
