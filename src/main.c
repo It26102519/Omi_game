@@ -4,6 +4,7 @@
 
 #include "deck.h"
 #include "player.h"
+#include "game.h"
 
 int main(void)
 {
@@ -31,9 +32,18 @@ int main(void)
     }
 
     printf("Welcome to Omi!\n");
-    printf("First four cards were dealt to each player.\n");
+printf("First four cards were dealt to each player.\n");
 
-    player_print_hand(&players[0]);
+player_print_hand(&players[0]);
+
+Suit trump_suit = game_choose_trump();
+
+printf("\nTrump suit is: %s\n", suit_name(trump_suit));
+
+game_deal_remaining_cards(&deck, players);
+
+printf("\nAll eight cards were dealt.\n");
+player_print_hand(&players[0]);
 
     return 0;
 }
