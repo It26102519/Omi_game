@@ -141,11 +141,11 @@ static Card game_choose_human_card(Player *player,
 }
 
 int  game_play_full_deal(Player players[PLAYER_COUNT],
-                         Suit trump_suit)
+                         Suit trump_suit,int first_leader)
 {
     Card played_cards[PLAYER_COUNT];
     int team_tricks[2] = {0, 0};
-    int leader = 0;
+    int leader = first_leader;
 
     for (int trick_number = 1;
          trick_number <= HAND_SIZE;
