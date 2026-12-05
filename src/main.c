@@ -6,8 +6,13 @@
 #include "player.h"
 #include "game.h"
 #include "logger.h"
+#include "score.h"
+
 int main(void)
 {
+Score score;
+int deal_winner;
+int awarded_points;
     Deck deck;
     Player players[PLAYER_COUNT];
 
@@ -17,6 +22,8 @@ int main(void)
     printf("Could not open log file.\n");
     return 1;
 }
+    score_init(&score); 
+
     deck_create(&deck);
     deck_shuffle(&deck);
 
@@ -48,7 +55,26 @@ game_deal_remaining_cards(&deck, players);
 
 printf("\nAll eight cards were dealt.\n");
 player_print_hand(&players[0]);
-game_play_full_deal(players, trump_suit);
+deal_winner = game_play_full_deal(players, trump_suit);
+
+awarded_points = score_update(&score,
+                              deal_winner,
+                              1);
+
+if (deal_winner == 0) {
+    printf("Next deal will be a special scoring deal.\n");
+    logger_write("Next deal is a special scoring deal.\n");
+} else {
+    printf("Team %d receives %d point(s).\n",
+           deal_winner,
+           awarded_points);
+
+    logger_write("Team %d receives %d point(s).\n",
+                 deal_winner,
+                 awarded_points);
+}
+
+score_print(&score);
 logger_close();
     return 0;
 }

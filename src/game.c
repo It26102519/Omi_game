@@ -140,7 +140,7 @@ static Card game_choose_human_card(Player *player,
     }
 }
 
-void game_play_full_deal(Player players[PLAYER_COUNT],
+int  game_play_full_deal(Player players[PLAYER_COUNT],
                          Suit trump_suit)
 {
     Card played_cards[PLAYER_COUNT];
@@ -222,18 +222,19 @@ if (team_tricks[0] > team_tricks[1]) {
     logger_write("Team 1 wins the deal: %d tricks to %d\n",
                  team_tricks[0],
                  team_tricks[1]);
-
+return 2;
 } else if (team_tricks[1] > team_tricks[0]) {
     printf("Team 2 wins the deal!\n");
 
     logger_write("Team 2 wins the deal: %d tricks to %d\n",
                  team_tricks[1],
                  team_tricks[0]);
-
+return 1;
 } else {
     printf("The deal is a draw.\n");
 
     logger_write("Deal draw: %d tricks each\n",
                  team_tricks[0]);
+return 0;
 }
 }
