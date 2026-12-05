@@ -5,7 +5,7 @@
 #include "deck.h"
 #include "player.h"
 #include "game.h"
-
+#include "logger.h"
 int main(void)
 {
     Deck deck;
@@ -13,6 +13,10 @@ int main(void)
 
     srand((unsigned int)time(NULL));
 
+ if (!logger_start()) {
+    printf("Could not open log file.\n");
+    return 1;
+}
     deck_create(&deck);
     deck_shuffle(&deck);
 
@@ -45,6 +49,6 @@ game_deal_remaining_cards(&deck, players);
 printf("\nAll eight cards were dealt.\n");
 player_print_hand(&players[0]);
 game_play_full_deal(players, trump_suit);
-
+logger_close();
     return 0;
 }

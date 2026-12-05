@@ -1,7 +1,7 @@
 #include <stdio.h>
 
 #include "game.h"
-
+#include "logger.h"
 Suit game_choose_trump(void)
 {
     int choice = 0;
@@ -190,6 +190,10 @@ void game_play_full_deal(Player players[PLAYER_COUNT],
             printf("%s played ", current_player->name);
             game_print_card(played_cards[player_index]);
             printf(".\n");
+logger_write("%s played %s of %s\n",
+             current_player->name,
+             rank_name(played_cards[player_index].rank),
+             suit_name(played_cards[player_index].suit));
         }
 
         winner = game_trick_winner(played_cards,
@@ -200,22 +204,36 @@ void game_play_full_deal(Player players[PLAYER_COUNT],
 
         printf("%s wins this trick!\n",
                players[winner].name);
-
+logger_write("%s wins trick %d\n",
+             players[winner].name,
+             trick_number);
         leader = winner;
     }
 
     printf("\n=== Deal Result ===\n");
-    printf("Team 1 (Players 1 and 3): %d tricks\n",
-           team_tricks[0]);
+printf("Team 1 (Players 1 and 3): %d tricks\n",
+       team_tricks[0]);
+printf("Team 2 (Players 2 and 4): %d tricks\n",
+       team_tricks[1]);
 
-    printf("Team 2 (Players 2 and 4): %d tricks\n",
-           team_tricks[1]);
+if (team_tricks[0] > team_tricks[1]) {
+    printf("Team 1 wins the deal!\n");
 
-    if (team_tricks[0] > team_tricks[1]) {
-        printf("Team 1 wins the deal!\n");
-    } else if (team_tricks[1] > team_tricks[0]) {
-        printf("Team 2 wins the deal!\n");
-    } else {
-        printf("The deal is a draw.\n");
-    }
+    logger_write("Team 1 wins the deal: %d tricks to %d\n",
+                 team_tricks[0],
+                 team_tricks[1]);
+
+} else if (team_tricks[1] > team_tricks[0]) {
+    printf("Team 2 wins the deal!\n");
+
+    logger_write("Team 2 wins the deal: %d tricks to %d\n",
+                 team_tricks[1],
+                 team_tricks[0]);
+
+} else {
+    printf("The deal is a draw.\n");
+
+    logger_write("Deal draw: %d tricks each\n",
+                 team_tricks[0]);
+}
 }
