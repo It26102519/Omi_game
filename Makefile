@@ -1,7 +1,7 @@
 CC = gcc
 CFLAGS = -std=c11 -Wall -Wextra -Wpedantic -Iinclude
 TARGET = omi
-SOURCES = src/main.c src/deck.c
+SOURCES = src/main.c src/deck.c src/player.c
 
 all:
 	$(CC) $(CFLAGS) $(SOURCES) -o $(TARGET)

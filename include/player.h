@@ -1,0 +1,21 @@
+#ifndef PLAYER_H
+#define PLAYER_H
+
+#include "deck.h"
+
+#define PLAYER_COUNT 4
+#define HAND_SIZE 8
+#define INITIAL_HAND_SIZE 4
+
+typedef struct {
+    const char *name;
+    int team;
+    Card hand[HAND_SIZE];
+    int hand_count;
+} Player;
+
+void player_init(Player *player, const char *name, int team);
+void player_receive_card(Player *player, Card card);
+void player_print_hand(const Player *player);
+
+#endif
