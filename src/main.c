@@ -29,10 +29,11 @@ static Suit select_trump_for_deal(int selector,
         trump_suit = game_choose_trump();
     } else {
         trump_suit = game_choose_computer_trump(&players[selector]);
+    }
         printf("%s selected %s as trump.\n",
                players[selector].name,
                suit_name(trump_suit));
-    }
+    
 
     logger_write("%s selected %s as trump.\n",
                  players[selector].name,
